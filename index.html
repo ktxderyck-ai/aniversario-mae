@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário Mãe ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ff9a9e, #ffd1dc, #ffe4e1);
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+/* TELAS */
+.tela {
+  background: white;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.oculto {
+  display: none;
+}
+
+/* TEXTO */
+h1 {
+  color: #e91e63;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.1rem;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+/* BOTÕES */
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  margin: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.sim {
+  background: #e91e63;
+  color: white;
+}
+
+.nao {
+  background: gray;
+  color: white;
+  position: absolute;
+}
+
+/* FOTOS AJUSTADAS */
+.fotos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.fotos img {
+  width: 45%;
+  max-width: 180px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* CORAÇÕES MAIS VISÍVEIS */
+.heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: 30px;
+  opacity: 0.9;
+  animation: subir 6s linear infinite;
+}
+
+@keyframes subir {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA 1 -->
+<div class="tela" id="t1">
+  <h1>Feliz Aniversário Mãe ❤️🎉</h1>
+  <p>Hoje é seu dia especial ❤️</p>
+  <button class="sim" onclick="p1()">Clique Aqui ❤️</button>
+</div>
+
+<!-- TELA 2 -->
+<div class="tela oculto" id="t2">
+  <h1>Você me ama? ❤️</h1>
+  <button class="sim" onclick="p2()">Sim ❤️</button>
+  <button class="nao" id="nao">Não 😅</button>
+</div>
+
+<!-- TELA 3 -->
+<div class="tela oculto" id="t3">
+  <h1>Feliz Aniversário ❤️🎂</h1>
+
+  <p>Você é minha vida ❤️</p>
+  <p>Eu te amo infinito ❤️</p>
+
+  <div class="fotos">
+    <img src="1000015702.jpg">
+    <img src="1000015703.jpg">
+    <img src="1000015700.jpg">
+    <img src="1000015698.jpg">
+  </div>
+</div>
+
+<script>
+function p1(){
+  t1.classList.add("oculto");
+  t2.classList.remove("oculto");
+}
+
+function p2(){
+  t2.classList.add("oculto");
+  t3.classList.remove("oculto");
+}
+
+const btn = document.getElementById("nao");
+
+btn.addEventListener("mouseover", () => {
+  btn.style.left = Math.random() * 80 + "vw";
+  btn.style.top = Math.random() * 80 + "vh";
+});
+
+/* CORAÇÕES MAIS VISÍVEIS */
+function coracao(){
+  const h = document.createElement("div");
+  h.classList.add("heart");
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}
+
+setInterval(coracao, 250);
+</script>
+
+</body>
+</html>
